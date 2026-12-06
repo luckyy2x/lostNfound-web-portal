@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up - Lost & Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Simple styling to center the form */
+        .auth-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(36,37,44,0.08);
+        }
+        .auth-container h2 { text-align: center; color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <h2>Register New Account</h2>
+
+        {% if message %}
+            <div class="alert error">{{ message }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('signup') }}">
+            
+            <div class="form-group">
+                <label for="username">Username (e.g., Roll No.):</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Contact Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <button type="submit" class="btn-primary">Sign Up</button>
+        </form>
+        
+        <p style="text-align: center; margin-top: 15px; font-size: 14px;">
+            Already have an account? <a href="{{ url_for('login') }}">Log In</a>
+        </p>
+    </div>
+</body>
+</html>

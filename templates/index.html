@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lost & Found Portal</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header-bar">
+    <h1>Lost & Found Portal</h1>
+    <div class="user-status">
+      <p>Welcome, {{ username }}!</p>
+      <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- FORM -->
+    <div id="form-section">
+      <h2>Post a Lost / Found Item</h2>
+
+      <div id="alert-area"></div>
+
+      <form id="item-form">
+
+        <!-- IMAGE INPUT -->
+        <div class="form-group">
+          <label for="image">Item Image (optional)</label>
+
+          <input
+            type="file"
+            id="image"
+            name="image"
+            accept="image/*"
+            capture="environment"
+          >
+
+          <img
+            id="image-preview"
+            alt="Image preview"
+            style="display:none; width:100%; border-radius:12px; margin-top:10px;"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="item-type">Item Status:</label>
+          <select id="item-type" name="type" required>
+            <option value="Found">I Found This Item</option>
+            <option value="Lost">I Lost This Item</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category:</label>
+          <select id="category" name="category" required>
+            <option value="Keys">Keys</option>
+            <option value="Wallet/Bag">Wallet / Bag</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Jewelry">Jewelry</option>
+            <option value="Others">Others</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="title">Short Title:</label>
+          <input type="text" id="title" name="title" required>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Location:</label>
+          <select id="location" name="location" required>
+            <option value="CV Raman Hostel">CV Raman Hostel</option>
+            <option value="APJ Hostel">APJ Hostel</option>
+            <option value="Library">Library</option>
+            <option value="Cafeteria">Cafeteria</option>
+            <option value="Academic Block A">Academic Block A</option>
+            <option value="Parking Lot">Parking Lot</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description:</label>
+          <textarea id="description" name="description" rows="3" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="contact">Contact:</label>
+          <input type="text" id="contact" name="contact" required>
+        </div>
+
+        <button type="submit" class="btn-primary">Submit Item</button>
+
+      </form>
+    </div>
+
+    <!-- LISTINGS -->
+    <div id="listings-section">
+      <h2>Recent Posts</h2>
+
+      <div class="tabs">
+        <button id="lost-btn" class="tab-btn">Lost</button>
+        <button id="found-btn" class="tab-btn">Found</button>
+      </div>
+
+      <div id="listings-container">
+        <p class="muted">Loading items...</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- JS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      /* IMAGE PREVIEW */
+      const imageInput = document.getElementById('image');
+      const imagePreview = document.getElementById('image-preview');
+
+      imageInput.addEventListener('change', () => {
+        const file = imageInput.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = e => {
+          imagePreview.src = e.target.result;
+          imagePreview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      /* EXISTING LOGIC (UNCHANGED) */
+      const itemForm = document.getElementById('item-form');
+      const listingsContainer = document.getElementById('listings-container');
+      const alertArea = document.getElementById('alert-area');
+      let currentItemType = 'Found';
+
+      function renderAlert(message, type) {
+        alertArea.innerHTML = `<div class="alert ${type}">${message}</div>`;
+        setTimeout(() => alertArea.innerHTML = '', 5000);
+      }
+
+      async function fetchListings(type) {
+        const res = await fetch(`/api/items/${type}`);
+        const data = await res.json();
+
+        listingsContainer.innerHTML = '';
+        if (!data.success || data.items.length === 0) {
+          listingsContainer.innerHTML = `<p class="muted">No ${type} items yet.</p>`;
+          return;
+        }
+
+        data.items.forEach(item => {
+          listingsContainer.innerHTML += `
+            <div class="item-card">
+              <div class="card-header">
+                <span class="card-title">${item.title}</span>
+                <span class="muted">${item.category}</span>
+              </div>
+              <div class="card-body">
+                <p>${item.description}</p>
+                <p class="muted"><strong>Location:</strong> ${item.location}</p>
+              </div>
+              <div class="card-footer">
+                <a class="contact-link" href="mailto:${item.contact}">Contact</a>
+                <span class="muted">${item.item_type}</span>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      document.getElementById('found-btn').classList.add('active');
+      fetchListings(currentItemType);
+
+      document.getElementById('lost-btn').onclick = () => {
+        currentItemType = 'Lost';
+        document.getElementById('lost-btn').classList.add('active');
+        document.getElementById('found-btn').classList.remove('active');
+        fetchListings('Lost');
+      };
+
+      document.getElementById('found-btn').onclick = () => {
+        currentItemType = 'Found';
+        document.getElementById('found-btn').classList.add('active');
+        document.getElementById('lost-btn').classList.remove('active');
+        fetchListings('Found');
+      };
+
+    });
+  </script>
+
+</body>
+</html>

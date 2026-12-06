@@ -1,0 +1,393 @@
+/* ==========================
+   VIBRANT DESIGN TOKENS
+========================== */
+:root{
+  --bg-gradient: linear-gradient(135deg, #eef2ff, #fdf4ff);
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --secondary: #a855f7;
+
+  --success: #16a34a;
+  --danger: #ef4444;
+}
+
+/* ==========================
+   BASE RESET
+========================== */
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  padding:24px;
+  font-family: Inter, system-ui, Arial;
+  background: var(--bg-gradient);
+  color: var(--text);
+}
+
+/* ==========================
+   HEADER BAR
+========================== */
+.header-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color:white;
+  padding:20px 24px;
+  border-radius:18px;
+  box-shadow:0 20px 40px rgba(99,102,241,.35);
+  margin-bottom:28px;
+}
+
+.header-bar h1{
+  margin:0;
+  font-size:26px;
+  letter-spacing:.3px;
+}
+
+.user-status{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.user-status p{
+  margin:0;
+  font-weight:500;
+}
+
+.logout-btn{
+  background:white;
+  color:var(--primary-dark);
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:700;
+  text-decoration:none;
+  transition:transform .15s, box-shadow .15s;
+}
+
+.logout-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(0,0,0,.15);
+}
+
+/* ==========================
+   MAIN GRID
+========================== */
+main{
+  display:grid;
+  grid-template-columns:380px 1fr;
+  gap:28px;
+}
+
+/* ==========================
+   FORM CARD
+========================== */
+#form-section{
+  background:var(--card);
+  padding:24px;
+  border-radius:22px;
+  box-shadow:0 18px 40px rgba(15,23,42,.08);
+}
+
+#form-section h2{
+  margin-top:0;
+  color:var(--primary-dark);
+}
+
+/* Inputs */
+.form-group{
+  margin-bottom:14px;
+}
+
+.form-group label{
+  font-weight:600;
+  font-size:14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+  width:100%;
+  margin-top:6px;
+  padding:12px 14px;
+  border-radius:14px;
+  border:1px solid #e5e7eb;
+  font-size:14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(99,102,241,.25);
+}
+
+/* Submit button */
+.btn-primary{
+  width:100%;
+  margin-top:12px;
+  padding:14px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(135deg, var(--primary), var(--secondary));
+  color:white;
+  font-weight:800;
+  font-size:15px;
+  cursor:pointer;
+  box-shadow:0 10px 24px rgba(99,102,241,.35);
+  transition:transform .15s;
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+}
+
+/* ==========================
+   TABS
+========================== */
+.tabs{
+  display:flex;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.tab-btn{
+  appearance:none;
+  border:none;
+  padding:10px 22px;
+  border-radius:999px;
+  background:#e5e7eb;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.tab-btn.active{
+  background:linear-gradient(135deg, var(--primary), var(--secondary));
+  color:white;
+  box-shadow:0 8px 20px rgba(99,102,241,.35);
+}
+
+/* ==========================
+   ITEM CARDS
+========================== */
+.item-card{
+  background:white;
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:14px;
+  box-shadow:0 14px 30px rgba(15,23,42,.08);
+  transition:transform .15s;
+}
+
+.item-card:hover{
+  transform:translateY(-3px);
+}
+
+.card-title{
+  font-size:18px;
+  font-weight:800;
+  color:var(--primary-dark);
+}
+
+.muted{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* ==========================
+   MATCHES
+========================== */
+.matches{
+  background:linear-gradient(135deg, #ecfeff, #eef2ff);
+  border:2px solid var(--primary);
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:24px;
+}
+
+.match-row{
+  background:white;
+  padding:10px 14px;
+  border-radius:12px;
+  margin-bottom:8px;
+  box-shadow:0 6px 14px rgba(0,0,0,.06);
+}
+
+/* ==========================
+   ALERTS
+========================== */
+.alert.success{
+  background:#dcfce7;
+  color:var(--success);
+}
+
+.alert.error{
+  background:#fee2e2;
+  color:var(--danger);
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+@media(max-width:900px){
+  main{
+    grid-template-columns:1fr;
+  }
+}
+/* ==========================
+   ANIMATIONS & MOTION
+========================== */
+
+/* Generic fade + slide */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(12px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* Card entrance */
+.item-card{
+  animation:fadeUp .35s ease both;
+}
+
+/* Match highlight */
+.matches{
+  animation:fadeUp .4s ease both;
+}
+
+/* Match row stagger */
+.match-row{
+  animation:fadeUp .25s ease both;
+}
+
+/* Alerts */
+.alert{
+  animation:fadeUp .25s ease both;
+}
+
+/* Buttons micro-interaction */
+button, .logout-btn{
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+
+button:hover, .logout-btn:hover{
+  transform:translateY(-2px);
+}
+
+/* Button press */
+button:active{
+  transform:scale(.97);
+}
+
+/* Tab smoothness */
+.tab-btn{
+  transition:background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+/* ==========================
+   MOBILE-FIRST RESPONSIVE
+========================== */
+
+/* Small devices (phones) */
+@media (max-width: 768px) {
+
+  body{
+    padding:14px;
+  }
+
+  /* Header */
+  .header-bar{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+    padding:16px;
+  }
+
+  .header-bar h1{
+    font-size:22px;
+  }
+
+  .user-status{
+    width:100%;
+    justify-content:space-between;
+  }
+
+  /* Main layout */
+  main{
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+
+  /* Form */
+  #form-section{
+    padding:18px;
+    border-radius:18px;
+  }
+
+  #form-section h2{
+    font-size:20px;
+  }
+
+  /* Inputs */
+  .form-group input,
+  .form-group select,
+  .form-group textarea{
+    padding:14px;
+    font-size:15px;
+  }
+
+  /* Button */
+  .btn-primary{
+    padding:16px;
+    font-size:16px;
+  }
+
+  /* Tabs */
+  .tabs{
+    justify-content:space-between;
+  }
+
+  .tab-btn{
+    flex:1;
+    text-align:center;
+    padding:12px;
+  }
+
+  /* Item cards */
+  .item-card{
+    padding:16px;
+    border-radius:16px;
+  }
+
+  .card-title{
+    font-size:16px;
+  }
+
+  /* Matches */
+  .matches{
+    padding:16px;
+    border-radius:16px;
+  }
+
+  .match-row{
+    font-size:14px;
+  }
+}
+.item-image {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+}
